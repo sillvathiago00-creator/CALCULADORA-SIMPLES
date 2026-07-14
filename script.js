@@ -2,39 +2,51 @@ let expressao = "";
 
 // 1. Quando você clica nos números ou sinais
 function adicionarNaTela(valor) {
+    const tela = document.getElementById("expressao-tela");
+
+    // Se o visor estiver com "0", limpamos a tela e a variável antes de começar
+    if (tela.innerText === "0" && valor !== '.') {
+        expressao = "";
+    }
+
     if (valor === '%') {
-        // Se for o %, nós salvamos como '/100' por trás dos panos para a matemática funcionar
         expressao += '/100';
     } else {
         expressao += valor;
     }
     
-    // Na tela cinza de cima, trocemos o '/100' por '%' para o usuário ver certinho
+    // Mostra o texto atualizado na tela cinza
     let expressaoParaMostrar = expressao.replace(/\/100/g, '%');
-    document.getElementById("expressao-tela").innerText = expressaoParaMostrar;
+    tela.innerText = expressaoParaMostrar;
 }
 
 // 2. Quando você clica no botão de IGUAL (=)
 function calcularResultado() {
-    try {
-        // Se a expressão terminar com algo como +50/100, precisamos ajustar para a matemática do JavaScript.
-        // Vamos usar uma lógica segura para calcular a porcentagem
-        let contaParaCalcular = expressao;
-        
-        // O eval agora vai conseguir ler os números divididos por 100 sem quebrar
-        let resultadoFinal = eval(contaParaCalcular);
-        
-        if (resultadoFinal === Infinity || resultadoFinal === -Infinity || isNaN(resultadoFinal)) {
-            document.getElementById("resultado-final").innerText = "Erro";
-            return;
-        }
+    const visorResultado = document.getElementById("resultado-final");
+    const visorExpressao = document.getElementById("expressao-tela");
 
-        // Mostra o resultado correto na linha de BAIXO
-        document.getElementById("resultado-final").innerText = resultadoFinal;
-        expressao = resultadoFinal.toString();
-        
+    try {
+        // Pegamos o texto que está visível na tela cinza
+        let conta = visorExpressao.innerText;
+
+        // Se houver algo para calcular e não for apenas o "0" inicial
+        if (conta && conta !== "0") {
+            // Substitui o sinal de '%' de volta para '/100' para que o JS entenda a matemática
+            let contaFormatada = conta.replace(/%/g, '/100');
+
+            // O eval() resolve a conta matemática (ex: "6+3" vira 9)
+            let resultado = eval(contaFormatada);
+
+            // Mostra o resultado final no visor de baixo (em destaque)
+            visorResultado.innerText = resultado;
+
+            // Atualiza a variável para que você possa continuar somando/subtraindo em cima do resultado obtido!
+            expressao = resultado.toString();
+        }
     } catch (erro) {
-        document.getElementById("resultado-final").innerText = "Erro";
+        // Se a conta for matematicamente impossível, mostra "Erro"
+        visorResultado.innerText = "Erro";
+        expressao = "";
     }
 }
 
@@ -44,15 +56,14 @@ function limparTela() {
     document.getElementById("expressao-tela").innerText = "0";
     document.getElementById("resultado-final").innerText = "0";
 }
+
+// 4. Botão 'Del' (Apagar último caractere)
 function apagarUltimo() {
-    // Corta o último número
     expressao = expressao.slice(0, -1);
     
-    // Se a tela ficar totalmente vazia, coloca o "0" de volta
     if (expressao === "") {
         document.getElementById("expressao-tela").innerText = "0";
     } else {
-        // Atualiza a tela com o que sobrou
         let expressaoParaMostrar = expressao.replace(/\/100/g, '%');
         document.getElementById("expressao-tela").innerText = expressaoParaMostrar;
     }

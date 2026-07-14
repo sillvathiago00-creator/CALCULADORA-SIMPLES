@@ -125,13 +125,22 @@ button:active {
 }
 
 /* Cor especial para o botão de igual (=) */
+/* Configuração específica para o botão de igual */
 .btn-igual {
-    background-color: #2ec4b6;
-    color: rgb(41, 3, 3);
-    font-size: 40px;
-    width: 100%;
+    grid-column: span 4; /* Faz o botão ocupar toda a largura da grade (4 colunas) */
+    width: 100%;        /* Garante que ele preencha o espaço */
+    border-radius: 0px !important; /* Remove COMPLETAMENTE as bordas arredondadas, deixando-o quadrado */
     
+    /* Outros estilos opcionais para garantir destaque */
+    background-color: #2ec4b6; /* Mantém a cor verde/azulada */
+    color: #1e1e24;
+    font-weight: bold;
+    font-size: 24px;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
 }
+    
 .btn-igual:hover {
     background-color: #c192f7;
 }

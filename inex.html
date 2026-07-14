@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,7 @@
         
         <!-- TELA DA CALCULADORA -->
         <div style="background-color: #1e1e24; padding: 15px; text-align: right; border-radius: 10px; margin-bottom: 20px;">
-            <div id="expressao-tela" style="color: #888; font-size: 16px; min-height: 20px;">0</div>
+            <div id="expressao-tela" style="color: #08cab4; font-size: 16px; min-height: 20px;">0</div>
             <div id="resultado-final" style="color: #fff; font-size: 32px; font-weight: bold; margin-top: 5px;">0</div>
         </div>
         
@@ -46,17 +46,16 @@
             <button class="btn-operador" onclick="adicionarNaTela('.')">.</button>
             <button class="btn-operador" onclick="adicionarNaTela('+')">+</button>
             
-            <!-- Linha 4,5-->
-             
+            <!-- Linha 5 (Botões Auxiliares) -->
             <button class="btn-del" style="background-color: #ff9f0a;" onclick="apagarUltimo()">Del</button>
             <button class="btn-limpar" onclick="limparTela()">C</button>
-     </div>
-
-  
-            <!-- Linha 5: Botão de igual ocupando toda a largura inferior -->
-            <button class="btn-igual" style="grid-column: span 4; border-radius: 10px; margin-top: 5px;" onclick="calcularResultado()">=</button>
-     </div>
-
+         
+            <!-- Linha 6: Botão de igual 100% QUADRADO ocupando toda a largura na base -->
+            <button class="btn-igual" style="grid-column: span 4 !important; width: 100% !important; max-width: none !important; height: auto !important; border-radius: 0px !important; margin-top: 10px;" onclick="calcularResultado()">=</button>
+        
+        </div>
+     
+    </div>
     <!-- Conectando o seu arquivo JavaScript -->
     <script src="script.js"></script>
 </body>
