@@ -1,0 +1,63 @@
+<<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+    <!-- Conectando o seu arquivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Calculadora Simples</h2>
+    
+    <!-- Caixa principal da calculadora -->
+    <div class="corpo-calc">
+        
+        <!-- TELA DA CALCULADORA -->
+        <div style="background-color: #1e1e24; padding: 15px; text-align: right; border-radius: 10px; margin-bottom: 20px;">
+            <div id="expressao-tela" style="color: #888; font-size: 16px; min-height: 20px;">0</div>
+            <div id="resultado-final" style="color: #fff; font-size: 32px; font-weight: bold; margin-top: 5px;">0</div>
+        </div>
+        
+        <!-- Grade com os botões na sequência correta -->
+        <div class="grade-botoes">
+        
+            <!-- Linha 1 -->
+            <button onclick="adicionarNaTela('7')">7</button>
+            <button onclick="adicionarNaTela('8')">8</button>
+            <button onclick="adicionarNaTela('9')">9</button>
+            <button class="btn-operador" onclick="adicionarNaTela('/')">/</button>
+
+            <!-- Linha 2 -->
+            <button onclick="adicionarNaTela('4')">4</button>
+            <button onclick="adicionarNaTela('5')">5</button>
+            <button onclick="adicionarNaTela('6')">6</button>
+            <button class="btn-operador" onclick="adicionarNaTela('*')">*</button>
+
+            <!-- Linha 3 -->
+            <button onclick="adicionarNaTela('1')">1</button>
+            <button onclick="adicionarNaTela('2')">2</button>
+            <button onclick="adicionarNaTela('3')">3</button>
+            <button class="btn-operador" onclick="adicionarNaTela('-')">-</button>
+
+            <!-- Linha 4 -->
+            <button onclick="adicionarNaTela('0')">0</button>
+            <button class="btn-operador" onclick="adicionarNaTela('%')">%</button>
+            <button class="btn-operador" onclick="adicionarNaTela('.')">.</button>
+            <button class="btn-operador" onclick="adicionarNaTela('+')">+</button>
+            
+            <!-- Linha 4,5-->
+             
+            <button class="btn-del" style="background-color: #ff9f0a;" onclick="apagarUltimo()">Del</button>
+            <button class="btn-limpar" onclick="limparTela()">C</button>
+     </div>
+
+  
+            <!-- Linha 5: Botão de igual ocupando toda a largura inferior -->
+            <button class="btn-igual" style="grid-column: span 4; border-radius: 10px; margin-top: 5px;" onclick="calcularResultado()">=</button>
+     </div>
+
+    <!-- Conectando o seu arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

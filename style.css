@@ -1,0 +1,167 @@
+/* Configuração geral do fundo da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* O corpo da calculadora */
+.calculadora-container {
+    background-color: #34545a;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+    width: 300px;
+}
+
+/* Organização dos botões em formato de grade (4 colunas) */
+.grade-botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+  border: none !important;
+  cursor: pointer !important;
+  
+  /* Transição suave para o efeito de clique */
+  transition: all 0.1s ease !important;
+  
+  /* Sombra 3D externa sutil e brilho interno */
+  box-shadow: 
+    inset 0px 2px 3px rgba(255, 255, 255, 0.25), 
+    0px 4px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* O efeito do clique (quando pressionado) */
+button:active {
+  /* Remove a sombra de trás e joga uma sombra escura para dentro */
+  box-shadow: 
+    inset 0px 4px 8px rgba(0, 0, 0, 0.7) !important;
+    
+  /* Encolhe o botão de leve para simular o clique físico */
+  transform: scale(0.93) !important; 
+
+
+  /* Remove o fundo padrão, bordas e sombras antigas */
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+
+  /* Aplica a imagem do dodecaedro como fundo de todos os botões */
+  background-image: url('https://png.pngtree.com/png-vector/20240203/ourmid/pngtree-octahedron-abstract-shape-3d-illustration-png-image_11593138.png') !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+
+  /* Define um tamanho fixo para que os botões fiquem redondos/proporcionais */
+  width: 65px !important;
+  height: 65px !important;
+  
+  /* Centraliza perfeitamente o texto (números e símbolos) dentro do desenho */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  /* Estilo do texto */
+  color: #ffffff !important; /* Cor branca para combinar com as linhas */
+  font-size: 1.2rem !important;
+  font-weight: bold !important;
+  
+  /* Transição para o efeito de clique */
+  transition: transform 0.1s ease !important;
+
+  
+}
+
+/* Efeito ao clicar no botão */
+button:active {
+  /* Faz o botão encolher ligeiramente ao ser pressionado, simulando o clique */
+  transform: scale(0.9) !important;
+
+}
+
+
+
+
+/* Estilo padrão de todos os botões */
+button {
+    padding: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50%; /* Deixa os botões redondinhos */
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    background-color: #40404a;
+    color: #ffffff;
+}
+
+/* Efeito ao passar o mouse e clicar */
+button:hover {
+    background-color: #1313e3;
+}
+button:active {
+    transform: scale(0.95);
+}
+
+/* Cor especial para os botões de operação (+, -, *, /, %) */
+.btn-operador {
+    background-color: #ff9f0a;
+    color: white;
+}
+.btn-operador:hover {
+    background-color: #cc7f08;
+}
+
+/* Cor especial para o botão de igual (=) */
+.btn-igual {
+    background-color: #2ec4b6;
+    color: rgb(41, 3, 3);
+    font-size: 40px;
+    width: 100%;
+    
+}
+.btn-igual:hover {
+    background-color: #c192f7;
+}
+
+/* Cor especial para o botão de limpar (C) */
+.btn-limpar {
+    background-color: #e71d36;
+    color: white;
+    
+}
+.btn-limpar:hover {
+    background-color: #b5172b;
+}
+.btn-del {
+  grid-column-start: 2;
+}
+.corpo-calc {
+  /* Substitua pelo nome da sua imagem ou link */
+  background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20230621/pngtree-educational-background-with-math-formulas-in-3d-rendering-image_3653283.jpg'); 
+  
+  /* Faz a imagem cobrir todo o fundo da calculadora de forma elegante */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 30px;
+  overflow: hidden;
+
+  /* Garante que o conteúdo não fique colado nas bordas da imagem */
+  padding: 20px;
+
+  
+
+}
